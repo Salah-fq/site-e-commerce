@@ -13,15 +13,15 @@
             <h1>E-Shop</h1>
         </div>
         <div class="search-container">
-            <input type="text" id="search-input" placeholder="Search products...">
-            <button id="search-btn"><i class="fas fa-search"></i></button>
+            <input type="text" id="search-input" placeholder="Search products..." aria-label="Search products">
+            <button id="search-btn" aria-label="Search"><i class="fas fa-search"></i></button>
         </div>
         <nav>
             <ul>
-                <li><a href="#" class="active">Home</a></li>
-                <li><a href="#">Products</a></li>
-                <li><a href="#">Categories</a></li>
-                <li><a href="#">Cart <span id="cart-count">0</span></a></li>
+                <li><a href="#/" data-view="home" class="active">Home</a></li>
+                <li><a href="#/products" data-view="products">Products</a></li>
+                <li><a href="#/categories" data-view="categories">Categories</a></li>
+                <li><a href="#/cart" data-view="cart">Cart <span id="cart-count">0</span></a></li>
             </ul>
         </nav>
     </header>
@@ -35,9 +35,9 @@
         </aside>
 
         <section class="products">
-            <h2>Featured Products</h2>
+            <h2 id="view-title">Featured Products</h2>
             <div id="products-container" class="products-grid">
-                <!-- Products will be loaded here -->
+                <!-- Products, categories or the cart will be loaded here -->
             </div>
         </section>
     </main>
