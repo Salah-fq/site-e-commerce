@@ -5,6 +5,9 @@ const searchInput = document.getElementById('search-input');
 const searchBtn = document.getElementById('search-btn');
 const cartCount = document.getElementById('cart-count');
 
+// Number of products shown on the home page
+const FEATURED_COUNT = 20;
+
 // State
 let cart = [];
 let products = [];
@@ -14,7 +17,7 @@ let categories = [];
 async function init() {
     await fetchProducts();
     await fetchCategories();
-    renderProducts(products);
+    renderProducts(products.slice(0, FEATURED_COUNT));
     renderCategories(categories);
     loadCart();
 }
@@ -22,7 +25,7 @@ async function init() {
 // Fetch products from DummyJSON API
 async function fetchProducts() {
     try {
-        const response = await fetch('https://dummyjson.com/products?limit=20');
+        const response = await fetch('https://dummyjson.com/products?limit=0');
         const data = await response.json();
         products = data.products;
     } catch (error) {
@@ -86,7 +89,7 @@ function renderCategories(categories) {
     // Add other categories
     categories.forEach(category => {
         const categoryItem = document.createElement('li');
-        categoryItem.innerHTML = `<a href="#" class="category-link" data-category="${category}">${formatCategoryName(category)}</a>`;
+        categoryItem.innerHTML = `<a href="#" class="category-link" data-category="${category.slug}">${category.name}</a>`;
         categoriesList.appendChild(categoryItem);
     });
 
@@ -94,14 +97,6 @@ function renderCategories(categories) {
     document.querySelectorAll('.category-link').forEach(link => {
         link.addEventListener('click', filterByCategory);
     });
-}
-
-// Format category name for display
-function formatCategoryName(category) {
-    return category
-        .split('-')
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ');
 }
 
 // Filter products by category
