@@ -2,6 +2,8 @@
 
 A small online store front end in plain HTML, CSS and JavaScript, with no framework and no build step.
 
+**[Try the live demo](https://salah-fq.github.io/site-e-commerce/)**
+
 ![E-Shop home page with the menu, the category list and the first products](docs/screenshot.png)
 
 ## What it does
@@ -34,4 +36,4 @@ Then open <http://localhost:8000>. An internet connection is needed to load the 
 
 ## En français
 
-Interface de boutique en ligne en HTML, CSS et JavaScript, sans framework : catalogue par catégorie, recherche et panier conservé dans le navigateur. Le catalogue est un jeu de données de démonstration et il n'y a pas de paiement.
+Interface de boutique en ligne en HTML, CSS et JavaScript, sans framework : catalogue par catégorie, recherche et panier conservé dans le navigateur. Le catalogue est un jeu de données de démonstration et il n'y a pas de paiement. [Essayer le site](https://salah-fq.github.io/site-e-commerce/).
